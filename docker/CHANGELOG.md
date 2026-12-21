@@ -34,6 +34,7 @@ For existing mainnet deployments, reconcile spot and derivative market state fro
 ### Fixed
 
 - Use the upstream Percona MongoDB Exporter `0.40.0` image; the previous Bitnami image tag is no longer available.
+- Web3GW `prepareTx`, `broadcastTx`, and `broadcastCosmosTx` return `InvalidArgument` (HTTP 400) instead of `Internal` (HTTP 500) when the chain rejects a transaction, for example on a failed signature check or a contract error. Error messages are unchanged, and node or gateway failures still return `Internal`. If you run Web3GW yourself, update any client handling or alerting that relies on `Internal` for these rejections.
 
 ### Migration
 
